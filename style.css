@@ -1,0 +1,286 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: 'Quicksand', sans-serif;
+    color: #75465f;
+    background: linear-gradient(135deg, #fce4ec, #eadcff, #fff0f5);
+}
+
+.background-hearts {
+    position: fixed;
+    top: 8%;
+    left: 5%;
+    width: 90%;
+    font-size: 30px;
+    letter-spacing: 35px;
+    color: #d88eaf55;
+    pointer-events: none;
+    animation: float 5s infinite alternate;
+}
+
+@keyframes float {
+    to { transform: translateY(25px); }
+}
+
+.app {
+    width: 100%;
+    max-width: 510px;
+    min-height: 530px;
+    padding: 35px 28px;
+    background: #ffffffed;
+    border: 1px solid white;
+    border-radius: 30px;
+    box-shadow: 0 20px 60px #9d67952b;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.screen {
+    display: none;
+    text-align: center;
+    animation: appear .5s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.butterfly {
+    font-size: 75px;
+    margin: 15px 0;
+}
+
+.tag {
+    color: #c17b9c;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin: 12px 0;
+}
+
+h1 {
+    font-size: clamp(30px, 8vw, 43px);
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+h1 span {
+    color: #d477a3;
+}
+
+h2 {
+    font-size: 25px;
+    margin: 20px 0;
+}
+
+.description {
+    line-height: 1.8;
+    font-size: 14px;
+    margin: 20px 0;
+}
+
+.info {
+    background: #fff0f6;
+    padding: 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin: 25px 0;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(100deg, #df8cb1, #ad83ca);
+    border: none;
+    color: white;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 15px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #c98eb255;
+}
+
+.main-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.privacy {
+    font-size: 11px;
+    color: #a68c9b;
+    margin-top: 18px;
+}
+
+form {
+    text-align: left;
+    margin-top: 25px;
+}
+
+form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 15px 0 8px;
+}
+
+form input[type="text"],
+form input[type="email"] {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ecd2e0;
+    border-radius: 13px;
+    outline: none;
+    font-family: inherit;
+}
+
+form input:focus {
+    border-color: #c17b9c;
+}
+
+.consent {
+    display: flex !important;
+    align-items: flex-start;
+    gap: 9px;
+    line-height: 1.6;
+    font-weight: 500 !important;
+}
+
+.consent input {
+    margin-top: 4px;
+}
+
+.quiz-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.quiz-top #counter {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.progress {
+    width: 100%;
+    height: 7px;
+    background: #f3e6ed;
+    border-radius: 20px;
+    margin: 18px 0 30px;
+    overflow: hidden;
+}
+
+#progressBar {
+    height: 100%;
+    width: 14.28%;
+    background: linear-gradient(90deg, #df8cb1, #ad83ca);
+    border-radius: 20px;
+    transition: width .3s;
+}
+
+.question-icon {
+    font-size: 45px;
+}
+
+.choose {
+    font-size: 13px;
+    margin-bottom: 22px;
+    color: #9c7c91;
+}
+
+.option {
+    display: block;
+    text-align: left;
+    padding: 15px;
+    border: 1px solid #f0dce7;
+    border-radius: 15px;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: .2s;
+    background: white;
+    font-size: 14px;
+}
+
+.option:hover {
+    border-color: #cf87aa;
+    background: #fff4f8;
+}
+
+.option.selected {
+    border: 2px solid #c17b9c;
+    background: #fff0f6;
+    font-weight: 700;
+}
+
+.result-icon {
+    font-size: 75px;
+    margin: 20px;
+}
+
+#resultTitle {
+    color: #c16c98;
+}
+
+#resultDescription {
+    line-height: 1.8;
+    font-size: 14px;
+    margin: 20px 0;
+}
+
+.result-message {
+    padding: 20px;
+    background: #fff0f6;
+    border-radius: 18px;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.send-status {
+    margin-top: 17px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.loader {
+    width: 45px;
+    height: 45px;
+    border: 4px solid #f3dce9;
+    border-top-color: #c17b9c;
+    border-radius: 50%;
+    margin: 30px auto;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@media(max-width: 400px) {
+    .app { padding: 25px 18px; }
+    h2 { font-size: 21px; }
+}

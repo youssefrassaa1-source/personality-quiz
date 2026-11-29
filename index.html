@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f9dce9">
+    <title>Discover Your Personality 🦋</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="background-hearts" aria-hidden="true">♡ ✧ ♡ ✦ ♡</div>
+
+<main class="app">
+
+    <section id="welcome" class="screen active">
+        <div class="butterfly">🦋</div>
+        <p class="tag">A LITTLE JOURNEY INTO YOU</p>
+        <h1>Discover Your<br><span>Personality</span></h1>
+        <p class="description">
+            Everyone has a beautiful story.
+            Let's discover yours through a few little questions.
+        </p>
+        <div class="info">✨ 7 Questions · 4 Personality Types</div>
+        <button class="main-btn" id="startBtn">Start the Quiz →</button>
+        <p class="privacy">Your answers are submitted only when you finish.</p>
+    </section>
+
+    <section id="identity" class="screen">
+        <div class="butterfly">💌</div>
+        <p class="tag">FIRST, LET'S MEET YOU</p>
+        <h2>What should we call you?</h2>
+
+        <form id="identityForm">
+            <label for="name">Your name</label>
+            <input id="name" type="text" maxlength="100"
+                   placeholder="Your beautiful name" required>
+
+            <label for="email">Your email address</label>
+            <input id="email" type="email" maxlength="190"
+                   placeholder="you@example.com" required>
+
+            <label class="consent">
+                <input type="checkbox" id="consent" required>
+                I agree that my name, email and quiz answers
+                will be sent to the quiz owner by email.
+            </label>
+
+            <button class="main-btn" type="submit">Let's Begin ✨</button>
+        </form>
+    </section>
+
+    <section id="quiz" class="screen">
+        <div class="quiz-top">
+            <span class="tag">YOUR LITTLE JOURNEY</span>
+            <span id="counter">01 / 07</span>
+        </div>
+
+        <div class="progress">
+            <div id="progressBar"></div>
+        </div>
+
+        <div class="question-icon">🌷</div>
+        <h2 id="questionTitle"></h2>
+        <p class="choose">Choose the answer that feels most like you.</p>
+
+        <div id="options"></div>
+
+        <button id="nextBtn" class="main-btn" disabled>
+            Next Question →
+        </button>
+    </section>
+
+    <section id="loading" class="screen">
+        <div class="butterfly">🦋</div>
+        <h2>Discovering your magic...</h2>
+        <p>Putting together your beautiful personality ✨</p>
+        <div class="loader"></div>
+    </section>
+
+    <section id="result" class="screen">
+        <p class="tag">YOUR PERSONALITY REVEALED</p>
+        <div class="result-icon" id="resultIcon"></div>
+        <h1 id="resultTitle"></h1>
+        <p id="resultDescription"></p>
+        <div class="result-message">
+            Remember: there is only one YOU, and that's your magic. 💗
+        </div>
+        <p id="sendStatus" class="send-status" role="status">
+            Sending your answers...
+        </p>
+        <button class="main-btn" id="restartBtn">Take the Quiz Again ↻</button>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
