@@ -272,33 +272,38 @@ async function finishQuiz() {
         _honey: ""
     };
 
-    try {
-        const response = await fetch(
-            "https://formsubmit.co/ajax/" + encodeURIComponent(OWNER_EMAIL),
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                },
-                body: JSON.stringify(payload)
-            }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok || data.success === "false" || data.success === false) {
-            throw new Error("Submission failed");
+   
+try {
+    const response = await fetch(
+        "https://formsubmit.co/ajax/" + encodeURIComponent(OWNER_EMAIL),
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify(payload)
         }
+    );
 
-        status.textContent =
-            "Your result has been revealed and your answers were submitted! 💌";
+    const data = await response.json();
 
-    } catch (error) {
-        status.textContent =
-            "Your result is ready, but we couldn't send your answers. " +
-            "Please try again later or contact the quiz owner.";
+    console.log("FormSubmit response:", data);
+
+    if (data.success !== true && data.success !== "true") {
+        throw new Error(data.message || "Email submission failed");
     }
+
+    status.textContent =
+        "Your answers were sent successfully! 💌";
+
+} catch (error) {
+    console.error("Email error:", error);
+
+    status.textContent =
+        "Sending failed: " + error.message;
+}
+
 }
 
 document.getElementById("restartBtn").addEventListener("click", () => {
